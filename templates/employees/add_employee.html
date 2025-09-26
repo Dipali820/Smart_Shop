@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Employee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/addproduct.css' %}" />
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Add New Employee</h2>
+
+      <form method="POST" action="/add_employee/">
+        {% csrf_token %}
+        <div class="form-fields">
+          {{ form.as_p }}</div>
+          <tr>
+            <div class="button-group">
+              <button type="submit" class="btn">Save</button>
+              <a href="{% url 'employee_list' %}" class="btn cancel-btn"
+                >Cancel</a
+              >
+            </div>
+          </tr>
+        </table>
+      </form>
+    </div>
+  </body>
+</html>

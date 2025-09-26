@@ -1,0 +1,127 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  padding: 20px;
+  color: #2c3e50;
+}
+
+/* Heading */
+.heading {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #34495e;
+}
+
+/* Add Customer Button */
+a[href="/custcreate/"] {
+  display: inline-block;
+  background-color: #27ae60;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+
+a[href="/custcreate/"]:hover {
+  background-color: #1e8449;
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+}
+
+/* Table Styling */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.product-table th,
+.product-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #ecf0f1;
+  text-align: left;
+}
+
+.product-table thead {
+  background-color: #2980b9;
+  color: #ffffff;
+}
+
+.product-table tr:hover {
+  background-color: #f2f2f2;
+}
+
+/* Action Buttons */
+a.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.cancel-btn {
+  background-color: #f39c12;
+}
+
+.cancel-btn:hover {
+  background-color: #d68910;
+}
+
+a[href*="deletecustomer"] {
+  background-color: #e74c3c;
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+a[href*="deletecustomer"]:hover {
+  background-color: #c0392b;
+}
+
+/* Empty message styling */
+.product-table td[colspan="5"] {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  color: #888;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .product-table th,
+  .product-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .heading {
+    font-size: 24px;
+  }
+
+  a[href="/custcreate/"] {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}

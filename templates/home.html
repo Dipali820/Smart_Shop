@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{% block title %}D-Mart{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{% static 'css/navbar.css' %}"
+    />
+  </head>
+  <body>
+   
+    <!-- Navbar -->
+    <div class="navbar">
+      <a href="/">HOME</a>
+      <a href="{% url "productlist" %}">PRODUCT</a>
+      <a href="{% url "employee_list" %}">EMPLOYEES</a>
+      <a href="/custlist/">CUSTOMERS</a>
+      <a href="/orderlist/">ORDERS</a>
+      <a href="/">DASHBOARD</a>
+      <a href="/accounts/login">CREATE_ACCOUNT</a>
+      
+    </div>
+
+    
+    
+  </body>
+</html>

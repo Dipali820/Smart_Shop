@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Customer List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">All Customers List</h2>
+        <button
+          type="button"
+          class="btn btn-success"
+          data-bs-toggle="modal"
+          data-bs-target="#addCustomerModal"
+        >
+          + Add Customer
+        </button>
+      </div>
+
+      <table class="table table-bordered table-hover text-center">
+        <thead class="table-primary">
+          <tr>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Status</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in customers %}
+          <tr>
+            <td>{{ c.full_name }}</td>
+            <td>{{ c.phone_number }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.address }}</td>
+            <td>
+              {% if c.is_active %}<span class="badge bg-success">Active</span>{%
+              else %}<span class="badge bg-danger">Inactive</span>{% endif %}
+            </td>
+            <td>
+              <button
+                class="btn btn-warning btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#editCustomerModal{{ c.id }}"
+              >
+                Edit
+              </button>
+            </td>
+            <td>
+              <form
+                method="POST"
+                action="{% url 'delete_customer' c.id %}"
+                style="display: inline"
+              >
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="btn btn-danger btn-sm"
+                  onclick="return confirm('Are you sure you want to delete this customer?');"
+                >
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+
+          <!-- Edit Customer Modal -->
+          <div
+            class="modal fade"
+            id="editCustomerModal{{ c.id }}"
+            tabindex="-1"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-body">
+                  <h4 class="mb-3 text-warning">Edit Customer</h4>
+                  <form method="POST" action="{% url 'edit_customer' c.id %}">
+                    {% csrf_token %}
+                    <!-- Render the form for this customer -->
+                    {% if forms %} {{ forms|get:c.id|as_p }} {% endif %}
+                    <div class="d-flex justify-content-end mt-3">
+                      <button type="submit" class="btn btn-success me-2">
+                        Update
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body">
+            <h4 class="mb-3 text-success">Add Customer</h4>
+            <form method="POST" action="{% url 'add_customer' %}">
+              {% csrf_token %} {{ add_form.as_p }}
+              <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-success me-2">Save</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-open modals on validation errors -->
+    {% if show_add_modal %}
+    <script>
+      var addModal = new bootstrap.Modal(
+        document.getElementById("addCustomerModal")
+      );
+      addModal.show();
+    </script>
+    {% endif %} {% if show_edit_modal %}
+    <script>
+      var editModal = new bootstrap.Modal(
+        document.getElementById("editCustomerModal{{ show_edit_modal }}")
+      );
+      editModal.show();
+    </script>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

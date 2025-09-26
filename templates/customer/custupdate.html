@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>UpdateCustomer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/addproduct.css' %}" />
+  </head>
+  <body>
+    <div class="form-container">
+      <h2 class="form-heading">Update Customer</h2>
+
+      <form method="POST" action="/custupdate/">
+        {% csrf_token %}
+        <table class="product-table">
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>phone_number</th>
+            <th>email</th>
+            <th>address</th>
+            <th>is_active</th>
+            <th>Edit Record</th>
+            <th>Delete Record</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in cust %}
+          <tr>
+            <td>{{ i.full_name }}</td>
+            <td>{{ i.phone_number }}</td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.address}}</td>
+            <td>{{ i.is_active|yesno:"Yes,No" }}</td>
+            <td align="center">
+              <a href="{% url 'custupdate' i.id %}">UPDATE</a>
+            </td>
+            <td align="center">
+              <a href="{% url 'deletecustomer' i.id %}">Delete</a>
+            </td>
+          </tr>
+
+      </form>
+    </div>
+  </body>
+</html>
